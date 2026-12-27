@@ -1,9 +1,11 @@
 from ai import ask_model
 from faq import load_sections, search
+from limiter import Limiter
 
 MAX_LENGTH = 300
 UNKNOWN = "I do not know. Please contact the office."
 sections = load_sections()
+limiter = Limiter(limit=10, seconds=60)
 
 
 def reply(ok, answer, mode, source=""):
@@ -21,7 +23,10 @@ def answer_question(question):
     if section is None:
         return reply(True, UNKNOWN, "unknown")
 
-    text = ask_model(question, section)
+    # Over the limit, or AI not available: show the FAQ text itself
+    text = ask_model(question, section) if limiter.allow() else None
     if text is None:
         return reply(True, section["text"], "faq", section["title"])
+    if "UNKNOWN" in text:
+        return reply(True, UNKNOWN, "unknown")
     return reply(True, text, "ai", section["title"])
