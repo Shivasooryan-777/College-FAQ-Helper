@@ -26,3 +26,7 @@ def test_attendance():
 
 def test_unrelated_question():
     assert title_for("Who won the cricket match?") is None
+
+
+def test_fee_payment():
+    assert title_for("How do I pay my fee?") == "Fee payment"

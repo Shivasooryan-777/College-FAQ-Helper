@@ -27,3 +27,7 @@ Visitors may meet students in the visitor room from 4:00 pm to 6:00 pm on weeken
 ## Bonafide certificate
 Request a bonafide certificate at the college office.
 It is ready in two working days.
+
+## Fee payment
+Pay the semester fee on the student portal or at the accounts office.
+Keep the receipt. Ask the accounts office about the last date.
